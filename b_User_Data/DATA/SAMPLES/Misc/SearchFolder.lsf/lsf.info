@@ -1,0 +1,14 @@
+{
+    autoupdate = <*I0>;
+    criteria = {
+	FModuleName = {
+	    how = <*I3>;
+	    what = ess;
+	};
+    };
+    lastupdate = "2025-08-19 17:41:01 +0200";
+    recursion = <*BY>;
+    searchpaths = (
+	"/home/patrick/Documents"
+    );
+}

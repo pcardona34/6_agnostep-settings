@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Octets//NONSGML SimpleAgenda Calendar//EN
+BEGIN:VTODO
+UID:SimpleAgenda-f46d9490-ba1e-441b-bad0-c1decb35dbdf
+SUMMARY:Translate the menu of SimplaAgenda
+DESCRIPTION:Why only the menu is not translated in French?
+DTSTAMP:20250823T131338Z
+CLASS:PUBLIC
+STATUS:
+END:VTODO
+END:VCALENDAR

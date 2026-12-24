@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+X-GENERATOR:Addresses for GNUstep pre-1.0
+N:Doe;John;;;
+BDAY:1965-07-26
+UID:7415
+EMAIL;INTERNET;TYPE=WORK:john.doe@example.com
+NOTE:Test person
+END:VCARD

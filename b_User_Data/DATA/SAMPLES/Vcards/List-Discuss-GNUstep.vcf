@@ -1,0 +1,7 @@
+BEGIN:VCARD
+VERSION:3.0
+X-GENERATOR:Addresses for GNUstep pre-1.0
+N:GNUstep-Discuss;Liste;;;
+UID:2
+EMAIL;INTERNET;TYPE=WORK:discuss-gnustep@gnu.org
+END:VCARD

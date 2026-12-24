@@ -1,0 +1,26 @@
+{
+    "columns_sizes" = {
+	date = {
+	    position = <*I2>;
+	    width = <*R90>;
+	};
+	kind = {
+	    position = <*I4>;
+	    width = <*R87>;
+	};
+	name = {
+	    position = <*I0>;
+	    width = <*R140>;
+	};
+	parent = {
+	    position = <*I1>;
+	    width = <*R90>;
+	};
+	size = {
+	    position = <*I3>;
+	    width = <*R50>;
+	};
+    };
+    "sorting_order" = <*I0>;
+    "win_frame" = "220 123 502 391 0 0  1920 1080 ";
+}
