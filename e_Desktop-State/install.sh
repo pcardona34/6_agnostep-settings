@@ -36,8 +36,7 @@ done
 ### Testing ENV
 test_gnustep_vars || exit 1
 
-DEFS=$(gnustep-config --variable=GNUSTEP_USER_DEFAULTS_DIR)
-MYDEFS="$HOME/${DEFS}"
+MYDEFS=$(gspath defaults)
 MYLIB=$(gnustep-config --variable=GNUSTEP_USER_LIBRARY)
 
 ###########################################
