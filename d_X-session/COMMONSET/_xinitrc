@@ -1,5 +1,14 @@
 #!/bin/bash
 
+### Uncomment to debug only
+# exec >>"$HOME/loginpanel-session.log" 2>&1
+# set -x
+
+wm_pid=0
+if [ -d $HOME/.local/bin ];then
+	export PATH="$PATH:$HOME/.local/bin"
+fi
+
 # Hack to avoid path issues with LightDM
 # It namely sources GNUstep.sh via .bash_profile
 if [ -f "$HOME"/.xprofile ] && [ -r "$HOME"/.xprofile ];then
@@ -15,7 +24,8 @@ do
 done
 
 ### First loading notification
-NOTY=$(dunstify "Agnostep" "Loading Desktop Components..." -u normal -h int:value:0 -p)
+NOTY=$(dunstify "Agnostep" \
+"Loading Desktop Components..." -u normal -h int:value:0 -p)
 sleep 0.3
 dunstify -r "${NOTY}" "Agnostep" "Dunst has been launched." -h int:value:10
 sleep 0.3
@@ -26,7 +36,8 @@ do
     sleep 0.1
 done
 ### Notify Gdnc started
-dunstify -r "${NOTY}" "Agnostep" "GNU Distributed Notification Center was started." -h int:value:20
+dunstify -r "${NOTY}" "Agnostep" \
+"GNU Distributed Notification Center was started." -h int:value:20
 sleep 0.3
 
 ### We want a new Pastboard server instance
@@ -90,7 +101,7 @@ if [ -d "${MODERN}" ];then
     WM=WindowManager
 else
     export LANG=fr_FR.UTF-8
-    ${WMAKER} &
+    "${WMAKER}" &
     wm_pid=$!
     WM=wmaker
 fi
@@ -136,10 +147,13 @@ else
 fi
 
 dunstify -r "${NOTY}" "Agnostep" "Launching the Workspace Manager..." -h int:value:100 -t 1000
-if openapp --find FileViewer &>/dev/null;then
+if openapp --find FileViewer >/dev/null 2>&1;then
     WORKSPACE_APP=FileViewer
-else
+elif openapp --find GWorkspace >/dev/null 2>&1;then
     WORKSPACE_APP=GWorkspace
+else
+    echo "No Workspace Manager found."
+    exit 1
 fi
 
 defaults write NSGlobalDomain GSWorkspaceApplication "${WORKSPACE_APP}"
@@ -147,6 +161,6 @@ defaults write NSGlobalDomain GSWorkspaceApplication "${WORKSPACE_APP}"
 openapp "${WORKSPACE_APP}"
 
 # For a clean wmaker session ending
-if [ $wm_pid -ne 0 ];then
-    wait $wm_pid
+if [ "$wm_pid" -gt 0 ];then
+    wait "$wm_pid"
 fi
