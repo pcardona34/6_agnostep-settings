@@ -2,7 +2,7 @@
 Post-install user desktop settings 
 
 > [!CAUTION]
-> Do not try to use out of [agnostep-apps-manager](../../../agnostep-apps-manager).
+> Do not try to use out of [Agnostep Desktop Wizard](../../../agnostep-desktop).
 
 ## What it does
 
